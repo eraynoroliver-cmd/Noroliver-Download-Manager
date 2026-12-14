@@ -1,0 +1,65 @@
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Noroliver Download Manager" Width="1090" Height="715" MinWidth="960" MinHeight="685" Background="#0E131E" Foreground="#EEF5FF" FontFamily="Segoe UI" FontSize="14" WindowStartupLocation="CenterScreen" UseLayoutRounding="True" AllowDrop="True">
+ <Window.Resources>
+ <Style TargetType="Button"><Setter Property="Background" Value="#253248"/><Setter Property="Foreground" Value="#EDF5FF"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Padding" Value="14,10"/><Setter Property="Margin" Value="0,0,7,0"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border CornerRadius="8" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}"><ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value=".8"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".4"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+ <Style x:Key="primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="#4AE2C1"/><Setter Property="Foreground" Value="#08252B"/></Style>
+ <Style TargetType="TextBox"><Setter Property="Padding" Value="10,8"/><Setter Property="Background" Value="#111927"/><Setter Property="BorderBrush" Value="#34415A"/><Setter Property="Foreground" Value="White"/><Setter Property="CaretBrush" Value="White"/><Setter Property="VerticalContentAlignment" Value="Center"/></Style>
+ <Style x:Key="hint" TargetType="TextBlock"><Setter Property="Foreground" Value="#9FB0C9"/><Setter Property="FontSize" Value="13"/></Style>
+ <Style TargetType="ListBoxItem"><Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Foreground" Value="#DDE9F9"/><Setter Property="Background" Value="Transparent"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><Border Background="{TemplateBinding Background}" Margin="0,2" Padding="12,11" CornerRadius="7"><ContentPresenter/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#202D41"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#1B3942"/><Setter Property="Foreground" Value="#64F3D0"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+ </Window.Resources>
+ <Grid>
+ <Grid.Background><SolidColorBrush Color="#0E131E"/></Grid.Background><Grid.ColumnDefinitions><ColumnDefinition Width="218"/><ColumnDefinition/></Grid.ColumnDefinitions>
+ <Border Background="#161E2E" Padding="16,24,16,19">
+ <DockPanel>
+ <StackPanel DockPanel.Dock="Top">
+ <StackPanel Orientation="Horizontal"><Image Name="Logo" Width="46" Height="46"/><StackPanel Margin="10,0,0,0"><TextBlock Text="Noroliver" FontSize="21" FontWeight="Bold"/><TextBlock Text="Download Manager" FontSize="12" Foreground="#B4C4DC"/></StackPanel></StackPanel>
+ <Button Margin="0,19,0,7" Style="{StaticResource primary}" Name="Add" Content="＋  Yeni indirme" ToolTip="Ctrl + N"/>
+ <UniformGrid Columns="2" Margin="0,0,0,15"><Button Name="Torrent" Content="Torrent" Padding="4,8" ToolTip="Yerel .torrent dosyası aç"/><Button Name="Chrome" Padding="4,8" Margin="0" Content="Chrome" ToolTip="Chrome eklentisini bağla"/></UniformGrid><TextBlock Text="KİTAPLIK" Margin="12,0,0,9" FontSize="11" Foreground="#8FA2C0" FontWeight="Bold"/>
+ </StackPanel>
+ <StackPanel DockPanel.Dock="Bottom"><TextBlock Style="{StaticResource hint}" Text="Eş zamanlı dosya" Margin="0,0,0,6"/><Button Name="Parallel" Margin="0,0,0,14" Content="3 dosya   ▾"/><TextBlock Style="{StaticResource hint}" Text="Hız sınırı" ToolTip="HTTP toplamı ve başlatılan her torrent için ayrı sınır" Margin="0,0,0,6"/><Button Name="Throttle" Margin="0" Content="Sınırsız   ▾"/></StackPanel>
+ <ListBox Name="Nav" BorderThickness="0" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
+ </DockPanel></Border>
+ <Grid Grid.Column="1" Margin="25,22,25,17">
+ <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+ <DockPanel><Border DockPanel.Dock="Right" CornerRadius="8" Background="#182335" Padding="12,0"><StackPanel Orientation="Horizontal"><TextBlock Foreground="#8FA2C0" VerticalAlignment="Center" Text="Ara  "/><TextBox Name="Search" Background="Transparent" BorderThickness="0" Width="155" ToolTip="Dosya adında veya sunucuda ara"/></StackPanel></Border><TextBlock Name="TitleText" Text="Tüm indirmeler" FontWeight="SemiBold" FontSize="26"/></DockPanel>
+ <Border Grid.Row="1" CornerRadius="13" Background="#172335" Margin="0,19,0,17" Padding="20,14">
+ <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="160"/><ColumnDefinition/><ColumnDefinition Width="112"/><ColumnDefinition Width="128"/></Grid.ColumnDefinitions>
+ <StackPanel><TextBlock Text="Anlık hız" Style="{StaticResource hint}"/><TextBlock Name="Speed" Text="0 KB/s" FontWeight="SemiBold" FontSize="23" Foreground="#50E4C6"/></StackPanel>
+ <Canvas Name="Graph" Grid.Column="1" ClipToBounds="True" Margin="0,0,22,0"><Polygon Name="Area" Fill="#18404D"/><Polyline Name="Line" Stroke="#49DAC4" StrokeThickness="2" StrokeLineJoin="Round"/></Canvas>
+ <StackPanel Grid.Column="2"><TextBlock Text="Aktif dosya" Style="{StaticResource hint}"/><TextBlock Name="Running" Text="0 / 3" FontSize="21" FontWeight="SemiBold"/></StackPanel>
+ <StackPanel Grid.Column="3"><TextBlock Text="HTTP toplamı" Style="{StaticResource hint}"/><TextBlock Name="Session" Text="0 B" FontSize="21" FontWeight="SemiBold"/></StackPanel>
+ </Grid></Border>
+ <DockPanel Grid.Row="2" LastChildFill="False" Margin="0,0,0,13">
+ <Button Name="Play" Content="▶  Başlat"/><Button Name="Pause" Content="Ⅱ  Duraklat"/><Button Name="Show" Content="Klasörde göster"/><Button Name="More" Content="İşlemler  ▾"/><Button DockPanel.Dock="Right" Name="Category" Margin="0" Content="Tüm türler  ▾"/>
+ </DockPanel>
+ <Border Grid.Row="3" Background="#131C2B" CornerRadius="12" Padding="8"><Grid>
+ <ListBox Name="Jobs" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionMode="Extended">
+ <ListBox.ItemTemplate><DataTemplate>
+ <Grid ToolTip="{Binding Tip}"><Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="146"/><ColumnDefinition Width="108"/></Grid.ColumnDefinitions>
+ <Border Background="#293B55" CornerRadius="8" Height="44" Width="46" HorizontalAlignment="Left"><TextBlock Text="{Binding Ext}" FontSize="11" FontWeight="Bold" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="#72E3D0"/></Border>
+ <StackPanel Grid.Column="1" Margin="0,0,17,0"><TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/><ProgressBar Value="{Binding Percent, Mode=OneWay}" Height="4" Margin="0,7" Background="#304059" BorderThickness="0" Foreground="#4DE3C2"><ProgressBar.Template><ControlTemplate TargetType="ProgressBar"><Grid Name="PART_Track" Background="#304059"><Border Name="PART_Indicator" Background="#4DE3C2" HorizontalAlignment="Left"/></Grid></ControlTemplate></ProgressBar.Template></ProgressBar><TextBlock Text="{Binding Description}" Style="{StaticResource hint}" TextTrimming="CharacterEllipsis"/></StackPanel>
+ <StackPanel Grid.Column="2" VerticalAlignment="Center"><TextBlock Text="{Binding Status}" Foreground="{Binding Color}"/><TextBlock Text="{Binding Info}" Margin="0,5,0,0" Style="{StaticResource hint}" TextTrimming="CharacterEllipsis"/></StackPanel>
+ <StackPanel Grid.Column="3" VerticalAlignment="Center" HorizontalAlignment="Right"><TextBlock Text="{Binding Speed}" HorizontalAlignment="Right"/><TextBlock Text="{Binding Eta}" Margin="0,5,0,0" Style="{StaticResource hint}" HorizontalAlignment="Right"/></StackPanel>
+ </Grid></DataTemplate></ListBox.ItemTemplate></ListBox>
+ <StackPanel Name="Empty" VerticalAlignment="Center" HorizontalAlignment="Center"><Image Name="BigLogo" Height="72" Width="72"/><TextBlock Name="EmptyTitle" Text="İlk indirmeni ekle" HorizontalAlignment="Center" FontSize="21" Margin="0,14,0,7" FontWeight="SemiBold"/><TextBlock Name="EmptyHint" Style="{StaticResource hint}" Text="Bir bağlantıyı buraya sürükle veya Ctrl + V ile yapıştır." HorizontalAlignment="Center"/><Button HorizontalAlignment="Center" Margin="0,18,0,0" Name="Paste" Content="Panodan ekle"/></StackPanel>
+ </Grid></Border>
+ <TextBlock Grid.Row="4" Name="Detail" Margin="0,13,0,0" Text="Hazır" Foreground="#BCD0E6" TextTrimming="CharacterEllipsis"/>
+ <DockPanel Grid.Row="5" Margin="0,12,0,0"><TextBlock Name="Summary" Style="{StaticResource hint}"/><TextBlock HorizontalAlignment="Right" Style="{StaticResource hint}" Text="NDM   /   2.0"/></DockPanel>
+ </Grid>
+ <Grid Name="Overlay" Grid.ColumnSpan="2" Background="#B509101B" Visibility="Collapsed">
+ <Border Width="610" Background="#1B2639" CornerRadius="16" Padding="26" VerticalAlignment="Center">
+ <StackPanel><TextBlock Text="Yeni indirme" FontSize="23" FontWeight="SemiBold"/>
+ <TextBlock Style="{StaticResource hint}" Margin="0,16,0,7" Text="Dosya bağlantıları  ·  HTTP, HTTPS, magnet veya .torrent dosya yolu"/>
+ <TextBox Name="Links" Height="94" VerticalContentAlignment="Top" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" TextWrapping="Wrap"/>
+ <TextBlock Style="{StaticResource hint}" Margin="0,14,0,6" Text="Kayıt klasörü"/>
+ <DockPanel><Button Name="Browse" DockPanel.Dock="Right" Margin="8,0,0,0" Content="Göz at…"/><TextBox Name="Folder"/></DockPanel>
+ <Grid Margin="0,14,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="150"/><ColumnDefinition/></Grid.ColumnDefinitions>
+ <StackPanel><TextBlock Style="{StaticResource hint}" Margin="0,0,0,6" Text="Dosya başına"/><Button Name="Limit" Content="8 bağlantı  ▾"/></StackPanel>
+ <StackPanel Grid.Column="1"><TextBlock Style="{StaticResource hint}" Margin="0,0,0,6" Text="Zamanla  ·  Boş bırakırsan hemen başlar"/><TextBox Name="When" ToolTip="Örnek  23:30  veya  25.12.2026 23:30"/></StackPanel></Grid>
+ <TextBlock Margin="0,10,0,0" Style="{StaticResource hint}" Text="Saat biçimi  23:30  veya  25.12.2026 23:30  ·  Uygulama açık kalmalı."/>
+ <TextBlock Name="Error" Foreground="#FFA394" Margin="0,8,0,10" TextWrapping="Wrap"/>
+ <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"><Button Name="Back" Content="Vazgeç"/><Button Name="Submit" Style="{StaticResource primary}" Content="Kuyruğa ekle" Margin="0"/></StackPanel>
+ </StackPanel></Border></Grid>
+ </Grid></Window>
+
+
+

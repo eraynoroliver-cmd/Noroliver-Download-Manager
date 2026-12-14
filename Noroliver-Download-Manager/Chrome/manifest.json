@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Noroliver Download Manager • NDM",
+  "version": "2.0.0",
+  "description": "Desteklenen Chrome indirmelerini Noroliver Download Manager'a aktarır. Açıp kapatmak için simgeyi tıklayın.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt2jhRt2di/J9ZCZSIpsnr2pPl/GWSWaxQ8UowTTDzzZYCTe5PR1LAzHd/Knp9oVYgI37CJg7vk6VbN5G5Is+Ao5LieUhQdaDaB4sNnlxTXLo7PFc2RqVcHEX/ylpaHp/tDr57Q6FpPorKVnzwKp3gIVbQ6q/hGheY09ZWY2zElaBih3pqF9h8zBkO7QCUArT4cyK1Rxw0RZAXAymDU4x3lh1Jn1p5NLItsauMzk6E/ntjXykVD9zvlyvEtemOPgB65wcV07MbCkTZGvaCJFl186Pu8bLNfN1DgxNB2PHCMczqqDHtk2Tg7fCxH9+rLj8oHy0CjruGZX3iCXS4bf+OQIDAQAB",
+  "permissions": [
+    "downloads",
+    "nativeMessaging",
+    "storage",
+    "contextMenus"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_title": "NDM • Otomatik aktarımı aç/kapat"
+  },
+  "icons": {
+    "16": "16.png",
+    "48": "48.png",
+    "128": "128.png"
+  }
+}

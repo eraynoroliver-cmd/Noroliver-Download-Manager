@@ -1,0 +1,26 @@
+﻿NOROLIVER DOWNLOAD MANAGER 2.0 • Windows x64
+
+Tüm klasörü birlikte tutun. Eski NDM penceresini kapatın ve NDM.exe'yi açın.
+Önceki kuyruğunuz aynı Windows hesabında korunur.
+
+Chrome
+1. NDM'deki Chrome düğmesi bu klasördeki NDMHost.exe'yi kullanıcı hesabınız için kaydeder. Chrome klasörünün adresini de panoya kopyalar.
+2. chrome://extensions adresine gidin. Geliştirici modunu açın. Paketlenmemiş öğe yükle düğmesiyle Chrome klasörünü seçin.
+3. NDM simgesi ON iken desteklenen doğrudan HTTP(S) indirmeleri otomatik aktarılır. Tıklayarak OFF yapabilirsiniz. Sağ tık menüsünde NDM ile indir seçeneği de bulunur.
+Adres ve dosya boyutu bilgisayardaki NDM'ye gönderilir. Özel sekmeler, blob adresleri, Chrome'un güvensiz işaretledikleri ve diğer eklentilerin indirmeleri otomatik alınmaz. Oturum çerezleri iletilmez. Kimlik doğrulamalı veya tek kullanımlık bağlantılarda OFF kullanın.
+NDM başlamazsa, bağlantı ilk denemede başarısız olursa veya etkin indirme kapasitesi doluysa Chrome devam eder. Başarılı aktarımda Chrome'daki kayıt iptal edilmiş görünür. Sonraki ağ hataları NDM'den yönetilir.
+Klasörü taşırsanız Chrome düğmesiyle kaydı yenileyin ve uzantıyı yeni konumundan yükleyin. Kaldırmak için Chrome'dan uzantıyı kaldırın ve NDM.exe --unregister komutunu çalıştırın.
+
+Torrent
+Torrent düğmesiyle yerel .torrent seçin veya dosyayı sürükleyin. Magnet için Yeni indirme alanına magnet:?xt=urn:btih: ile başlayan bağlantıyı yapıştırın. Yalnızca BitTorrent v1 uyumlu içerik desteklenir. İndirilen .torrent dosyaları kendiliğinden açılmaz.
+Her torrent ayrı NDM-Torrent-... klasörüne kaydedilir. Devam için aynı bağlantıyı veya aynı .torrent yolunu ve kayıt klasörünü kullanın. Eksik parçalar yeniden kontrol edilir.
+BitTorrent kullanırken IP adresiniz eşlere görünür ve indirme sırasında veri paylaşabilirsiniz. Tamamlanınca paylaşım durur.
+Hız sınırı HTTP indirmelerinde ortak, torrentlerde iş başlarken her torrent için ayrıdır. Oturum grafiği ve toplamı HTTP trafiğini gösterir. Torrent durumunu ilgili satırdan izleyin.
+
+HTTP ve HTTPS
+Ctrl + N ile bağlantıları satır satır ekleyin. Ctrl + V panodan alır. 8 bağlantı ve 3 eş zamanlı dosya ile başlayabilirsiniz. Devam için sunucunun aralık ve sürüm bilgilerini desteklemesi gerekir. Birleştirme sırasında iki kat boş alan gerekebilir.
+Saat veya tarih girerek zamanlayın. Program açık kalmalıdır. Kapanışta etkin indirmeler duraklatılır, sıradaki işler açılışta devam eder. Geçmiş Windows kullanıcı hesabına bağlı şifreleme ile %LOCALAPPDATA%\Noroliver\library.bin dosyasına yazılır.
+Listeden kaldırma diskteki dosyaları silmez. HTTP dosyalarının SHA-256 değerini İşlemler menüsünden kopyalayabilirsiniz.
+
+Torrent işlemi için ayrı çalışan, değiştirilmemiş aria2c 1.37.0 kullanılır. Lisans engine/COPYING dosyasındadır. Kaynak ve derleme dosyaları https://github.com/aria2/aria2/releases/tag/release-1.37.0 adresindedir.
+Kaynak paketinde build.ps1 ile derleyin. Chrome klasörünü ve Windows paketindeki engine klasörünü EXE dosyalarının yanında tutun.
